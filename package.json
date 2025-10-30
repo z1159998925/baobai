@@ -1,0 +1,100 @@
+{
+  "name": "romantic-confession",
+  "version": "1.0.0",
+  "description": "一个精美的浪漫表白网页项目，融合了手绘心形动画、3D粒子效果、背景音乐和烟花特效",
+  "main": "index.html",
+  "scripts": {
+    "start": "python3 -m http.server 3002",
+    "serve": "npx serve .",
+    "dev": "python3 -m http.server 3002",
+    "build": "echo 'This is a static website, no build process needed'",
+    "deploy": "chmod +x deploy.sh && ./deploy.sh",
+    "deploy:github": "gh-pages -d .",
+    "deploy:netlify": "netlify deploy --prod --dir .",
+    "deploy:vercel": "vercel --prod",
+    "test": "echo 'Open http://localhost:3002 in your browser to test'",
+    "lint": "echo 'No linting configured for this static project'",
+    "preview": "python3 -m http.server 8080"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/your-username/romantic-confession.git"
+  },
+  "keywords": [
+    "romantic",
+    "confession",
+    "love",
+    "animation",
+    "threejs",
+    "gsap",
+    "particles",
+    "heart",
+    "fireworks",
+    "valentine",
+    "proposal",
+    "web-animation",
+    "javascript",
+    "html5",
+    "css3"
+  ],
+  "author": {
+    "name": "Your Name",
+    "email": "your-email@example.com",
+    "url": "https://github.com/your-username"
+  },
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/your-username/romantic-confession/issues"
+  },
+  "homepage": "https://your-username.github.io/romantic-confession",
+  "devDependencies": {
+    "gh-pages": "^6.1.0",
+    "netlify-cli": "^17.10.1",
+    "vercel": "^32.7.2",
+    "serve": "^14.2.1"
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie 11"
+  ],
+  "files": [
+    "index.html",
+    "script.js",
+    "styles.css",
+    "background-music.mp3",
+    "manifest.json",
+    "README.md"
+  ],
+  "config": {
+    "port": 3002,
+    "host": "localhost"
+  },
+  "metadata": {
+    "title": "浪漫表白动画网站",
+    "description": "一个融合手绘心形动画、3D粒子效果、背景音乐和烟花特效的浪漫表白网页",
+    "features": [
+      "手绘心形SVG动画",
+      "Three.js 3D粒子效果",
+      "GSAP动画库",
+      "背景音乐播放",
+      "烟花特效",
+      "响应式设计",
+      "PWA支持"
+    ],
+    "technologies": [
+      "HTML5",
+      "CSS3",
+      "JavaScript ES6+",
+      "Three.js",
+      "GSAP",
+      "Web Audio API"
+    ]
+  }
+}

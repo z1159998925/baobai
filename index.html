@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    
+    <!-- 基本 SEO 信息 -->
+    <title>浪漫表白动画 - 3D粒子爱心特效 | 为你而来</title>
+    <meta name="description" content="一个精美的浪漫表白网页，融合手绘心形动画、3D粒子效果、背景音乐和烟花特效。完美的表白神器，让爱意在动画中绽放。">
+    <meta name="keywords" content="浪漫表白,爱心动画,3D粒子,表白网页,情人节,求婚,Three.js,GSAP,烟花特效">
+    <meta name="author" content="Romantic Confession">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="zh-CN">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://your-username.github.io/romantic-confession/">
+    <meta property="og:title" content="浪漫表白动画 - 3D粒子爱心特效">
+    <meta property="og:description" content="一个精美的浪漫表白网页，融合手绘心形动画、3D粒子效果、背景音乐和烟花特效。完美的表白神器，让爱意在动画中绽放。">
+    <meta property="og:image" content="https://your-username.github.io/romantic-confession/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:site_name" content="浪漫表白动画">
+    <meta property="og:locale" content="zh_CN">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://your-username.github.io/romantic-confession/">
+    <meta property="twitter:title" content="浪漫表白动画 - 3D粒子爱心特效">
+    <meta property="twitter:description" content="一个精美的浪漫表白网页，融合手绘心形动画、3D粒子效果、背景音乐和烟花特效。">
+    <meta property="twitter:image" content="https://your-username.github.io/romantic-confession/og-image.png">
+    
+    <!-- PWA 配置 -->
+    <meta name="theme-color" content="#ff6b9d">
+    <meta name="msapplication-TileColor" content="#ff6b9d">
+    <meta name="msapplication-config" content="browserconfig.xml">
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- 图标 -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="mask-icon" href="safari-pinned-tab.svg" color="#ff6b9d">
+    
+    <!-- 预加载关键资源 -->
+    <link rel="preload" href="styles.css" as="style">
+    <link rel="preload" href="script.js" as="script">
+    <link rel="preload" href="https://unpkg.com/three@0.158.0/build/three.min.js" as="script" crossorigin>
+    <link rel="preload" href="https://unpkg.com/gsap@3.12.2/dist/gsap.min.js" as="script" crossorigin>
+    
+    <!-- DNS 预解析 -->
+    <link rel="dns-prefetch" href="//unpkg.com">
+    <link rel="dns-prefetch" href="//fonts.googleapis.com">
+    <link rel="dns-prefetch" href="//fonts.gstatic.com">
+    
+    <!-- 样式表 -->
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Noto+Sans+SC:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- 结构化数据 -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "浪漫表白动画",
+      "description": "一个精美的浪漫表白网页，融合手绘心形动画、3D粒子效果、背景音乐和烟花特效",
+      "url": "https://your-username.github.io/romantic-confession/",
+      "applicationCategory": "Entertainment",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript, WebGL support",
+      "author": {
+        "@type": "Person",
+        "name": "Romantic Confession Developer"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+</head>
+<body>
+    <!-- 加载界面 -->
+    <div id="loading" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-heart">💖</div>
+            <p>正在为你准备惊喜...</p>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 开始体验按钮 -->
+    <div id="start-experience" class="start-experience-overlay">
+        <div class="start-experience-content">
+            <div class="start-icon">💖</div>
+            <h2 class="start-title">点击开启浪漫之旅</h2>
+            <p class="start-subtitle">与你共度美好时光，伴随动听音乐</p>
+            <button id="start-btn" class="start-btn">
+                <span class="btn-text">开始体验</span>
+                <span class="btn-icon">🎵</span>
+            </button>
+            <p class="start-hint">点击后将自动播放背景音乐</p>
+        </div>
+    </div>
+
+    <!-- 主容器 -->
+    <div id="main-container" class="main-container hidden">
+        <!-- 星空背景画布 -->
+        <canvas id="starfield" class="background-canvas"></canvas>
+        
+        <!-- 手绘爱心SVG容器 -->
+        <div id="svg-container" class="svg-container">
+            <svg id="heart-svg" viewBox="0 0 400 400" class="heart-svg">
+                <defs>
+                    <linearGradient id="heartGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#ff6b9d;stop-opacity:1" />
+                        <stop offset="50%" style="stop-color:#ff8fab;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#ffa8cc;stop-opacity:1" />
+                    </linearGradient>
+                    <filter id="glow">
+                        <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                        <feMerge> 
+                            <feMergeNode in="coloredBlur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                </defs>
+                <path id="heart-path" 
+                      d=""
+                      fill="none" 
+                      stroke="url(#heartGradient)" 
+                      stroke-width="4" 
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      filter="url(#glow)"
+                      stroke-dasharray="1000"
+                      stroke-dashoffset="1000"/>
+            </svg>
+        </div>
+
+        <!-- Three.js 3D场景容器 -->
+        <div id="threejs-container" class="threejs-container">
+            <canvas id="threejs-canvas"></canvas>
+        </div>
+
+        <!-- 烟花效果画布 -->
+        <canvas id="fireworks" class="fireworks-canvas"></canvas>
+
+        <!-- 表白文字容器 -->
+        <div id="message-container" class="message-container">
+            <h1 id="main-message" class="main-message">我爱你</h1>
+            <p id="sub-message" class="sub-message">愿与你共度每一个美好时光</p>
+        </div>
+
+        <!-- 控制面板 -->
+        <div id="controls" class="controls">
+            <button id="music-toggle" class="control-btn" title="音乐开关">
+                <span class="music-icon">🎵</span>
+            </button>
+            <button id="restart-btn" class="control-btn" title="重新播放">
+                <span class="restart-icon">🔄</span>
+            </button>
+            <button id="fullscreen-btn" class="control-btn" title="全屏">
+                <span class="fullscreen-icon">⛶</span>
+            </button>
+        </div>
+
+        <!-- 背景音乐音频元素 -->
+        <!-- 
+            请将《白月光与朱砂痣》伴奏文件放在项目根目录下，并重命名为以下文件名之一：
+            - background-music.mp3 (推荐)
+            - background-music.wav
+            - background-music.ogg
+            
+            如果您有其他格式的音乐文件，请转换为mp3格式以获得最佳兼容性。
+        -->
+        <audio id="background-music" loop preload="none" style="display: none;">
+            <source src="background-music.mp3" type="audio/mpeg">
+            <source src="background-music.wav" type="audio/wav">
+            <source src="background-music.ogg" type="audio/ogg">
+            <!-- 如果没有音乐文件，将使用Web Audio API生成的音效作为备用 -->
+        </audio>
+    </div>
+
+    <!-- 脚本引入 -->
+    <!-- Three.js -->
+    <script src="https://unpkg.com/three@0.158.0/build/three.min.js"></script>
+    
+    <!-- GSAP -->
+    <script src="https://unpkg.com/gsap@3.12.2/dist/gsap.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

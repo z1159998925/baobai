@@ -1,0 +1,782 @@
+/* 全局样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans SC', sans-serif;
+    overflow: hidden;
+    background: #0a0a0a;
+    color: white;
+    user-select: none;
+}
+
+/* 开始体验按钮样式 */
+.start-experience-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    transition: all 0.8s ease-out;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+.start-experience-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.9);
+}
+
+.start-experience-content {
+    text-align: center;
+    color: white;
+    animation: startContentFloat 3s ease-in-out infinite;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 500px;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.start-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: heartBeat 2s ease-in-out infinite;
+}
+
+.start-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+    background: linear-gradient(45deg, #ff6b9d, #ffa8cc, #ff6b9d);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientShift 3s ease-in-out infinite;
+}
+
+.start-subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.start-btn {
+    background: linear-gradient(45deg, #ff6b9d, #ff8fab, #ffa8cc);
+    background-size: 200% 200%;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 50px;
+    color: white;
+    font-size: 1.3rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(255, 107, 157, 0.4);
+    position: relative;
+    overflow: hidden;
+    animation: buttonPulse 2s ease-in-out infinite;
+    margin: 1.5rem auto 1rem auto;
+    z-index: 2001;
+    pointer-events: auto;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    min-width: 200px;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.start-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 12px 35px rgba(255, 107, 157, 0.6);
+    background-position: 100% 0;
+}
+
+.start-btn:active {
+    transform: translateY(-1px) scale(1.02);
+}
+
+.start-btn .btn-text {
+    margin-right: 8px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.start-btn .btn-icon {
+    display: inline-flex;
+    align-items: center;
+    animation: musicNote 1.5s ease-in-out infinite;
+}
+
+.start-hint {
+    font-size: 0.9rem;
+    opacity: 0.7;
+    margin-top: 1rem;
+}
+
+@keyframes startContentFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+@keyframes buttonPulse {
+    0%, 100% { 
+        box-shadow: 0 8px 25px rgba(255, 107, 157, 0.4);
+        background-position: 0% 50%;
+    }
+    50% { 
+        box-shadow: 0 12px 35px rgba(255, 107, 157, 0.6);
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes musicNote {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    25% { transform: rotate(-10deg) scale(1.1); }
+    75% { transform: rotate(10deg) scale(1.1); }
+}
+
+/* 加载界面样式 */
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(135deg, #1a0b2e 0%, #16213e 50%, #0f3460 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 1s ease-out;
+}
+
+.loading-content {
+    text-align: center;
+    color: white;
+}
+
+.loading-heart {
+    font-size: 4rem;
+    animation: heartbeat 1.5s ease-in-out infinite;
+    margin-bottom: 1rem;
+}
+
+.loading-content p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    opacity: 0.8;
+}
+
+.loading-bar {
+    width: 200px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    overflow: hidden;
+    margin: 0 auto;
+}
+
+.loading-progress {
+    height: 100%;
+    background: linear-gradient(90deg, #ff6b9d, #ff8fab, #ffa8cc);
+    border-radius: 2px;
+    animation: loading 3s ease-in-out forwards;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+@keyframes loading {
+    0% { width: 0%; }
+    100% { width: 100%; }
+}
+
+/* 主容器样式 */
+.main-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(ellipse at center, #1a0b2e 0%, #16213e 50%, #0f3460 100%);
+    overflow: hidden;
+}
+
+.main-container.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* 背景画布样式 */
+.background-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* SVG爱心容器样式 */
+.svg-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px;
+    height: 400px;
+    z-index: 3;
+    opacity: 1;
+    transition: opacity 2s ease-out;
+}
+
+.svg-container.fade-out {
+    opacity: 0;
+}
+
+.heart-svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 20px rgba(255, 107, 157, 0.6));
+}
+
+/* Three.js容器样式 */
+.threejs-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 2s ease-in;
+}
+
+.threejs-container.show {
+    opacity: 1;
+}
+
+#threejs-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* 烟花画布样式 */
+.fireworks-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 4;
+    pointer-events: none;
+}
+
+/* 表白文字样式 */
+.message-container {
+    position: absolute;
+    bottom: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 5;
+    opacity: 0;
+    transition: opacity 2s ease-in;
+}
+
+.message-container.show {
+    opacity: 1;
+}
+
+.main-message {
+    font-family: 'Dancing Script', cursive;
+    font-size: 4rem;
+    font-weight: 700;
+    color: #ff6b9d;
+    text-shadow: 0 0 20px rgba(255, 107, 157, 0.8);
+    margin-bottom: 1rem;
+    animation: textGlow 3s ease-in-out infinite alternate;
+}
+
+.sub-message {
+    font-size: 1.5rem;
+    color: #ffa8cc;
+    text-shadow: 0 0 10px rgba(255, 168, 204, 0.6);
+    opacity: 0.9;
+}
+
+@keyframes textGlow {
+    0% { text-shadow: 0 0 20px rgba(255, 107, 157, 0.8); }
+    100% { text-shadow: 0 0 30px rgba(255, 107, 157, 1), 0 0 40px rgba(255, 107, 157, 0.8); }
+}
+
+/* 控制面板样式 */
+.controls {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    display: flex;
+    gap: 15px;
+    z-index: 6;
+}
+
+.control-btn {
+    width: 50px;
+    height: 50px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.control-btn:hover {
+    background: rgba(255, 107, 157, 0.3);
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(255, 107, 157, 0.5);
+}
+
+.control-btn:active {
+    transform: scale(0.95);
+}
+
+/* 音乐按钮播放状态样式 */
+.control-btn.playing {
+    background: rgba(255, 107, 157, 0.4);
+    box-shadow: 0 0 15px rgba(255, 107, 157, 0.6);
+    animation: musicPulse 2s ease-in-out infinite;
+}
+
+/* 音乐按钮提示样式 */
+.control-btn.music-prompt {
+    background: rgba(255, 107, 157, 0.3);
+    animation: musicPromptPulse 1.5s ease-in-out infinite;
+    border: 2px solid rgba(255, 107, 157, 0.8);
+}
+
+@keyframes musicPulse {
+    0%, 100% {
+        box-shadow: 0 0 15px rgba(255, 107, 157, 0.6);
+    }
+    50% {
+        box-shadow: 0 0 25px rgba(255, 107, 157, 0.8);
+    }
+}
+
+@keyframes musicPromptPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 10px rgba(255, 107, 157, 0.5);
+    }
+    50% {
+        transform: scale(1.1);
+        box-shadow: 0 0 20px rgba(255, 107, 157, 0.8);
+    }
+}
+
+@keyframes fadeInOut {
+    0% {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    20%, 80% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .svg-container {
+        width: 300px;
+        height: 300px;
+    }
+    
+    .main-message {
+        font-size: 3rem;
+    }
+    
+    .sub-message {
+        font-size: 1.2rem;
+    }
+    
+    .controls {
+        bottom: 20px;
+        right: 20px;
+        gap: 10px;
+    }
+    
+    .control-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .svg-container {
+        width: 250px;
+        height: 250px;
+    }
+    
+    .main-message {
+        font-size: 2.5rem;
+    }
+    
+    .sub-message {
+        font-size: 1rem;
+    }
+    
+    .message-container {
+        bottom: 3%;
+    }
+}
+
+/* 特殊动画效果 */
+.pulse {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.float {
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+/* 增强的背景效果 */
+.main-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(255, 107, 157, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(199, 125, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(255, 168, 204, 0.05) 0%, transparent 50%);
+    animation: backgroundShift 10s ease-in-out infinite alternate;
+    z-index: 0;
+}
+
+@keyframes backgroundShift {
+    0% { opacity: 0.3; }
+    100% { opacity: 0.7; }
+}
+
+/* 增强的粒子轨迹效果 */
+.enhanced-trail {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: radial-gradient(circle, #ff6b9d 0%, #c77dff 50%, transparent 100%);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: enhancedTrail 2s ease-out forwards;
+}
+
+@keyframes enhancedTrail {
+    0% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+        box-shadow: 0 0 10px #ff6b9d;
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0) rotate(720deg) translateY(-80px);
+        box-shadow: 0 0 20px #c77dff;
+    }
+}
+
+/* 粒子效果增强 */
+.particle-trail {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: radial-gradient(circle, #ff6b9d 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: particleFloat 3s linear forwards;
+}
+
+@keyframes particleFloat {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0) translateY(-100px);
+    }
+}
+
+/* 全屏模式样式 */
+.fullscreen {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    z-index: 9999 !important;
+}
+
+/* 音乐可视化效果 */
+.music-visualizer {
+    position: absolute;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 3px;
+    z-index: 5;
+}
+
+.music-bar {
+    width: 4px;
+    height: 20px;
+    background: linear-gradient(to top, #ff6b9d, #ffa8cc);
+    border-radius: 2px;
+    animation: musicBeat 0.8s ease-in-out infinite alternate;
+}
+
+.music-bar:nth-child(2) { animation-delay: 0.1s; }
+.music-bar:nth-child(3) { animation-delay: 0.2s; }
+.music-bar:nth-child(4) { animation-delay: 0.3s; }
+.music-bar:nth-child(5) { animation-delay: 0.4s; }
+
+@keyframes musicBeat {
+    0% { height: 10px; }
+    100% { height: 30px; }
+}
+
+/* 音符动画 */
+@keyframes musicNotes {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+    50% { transform: translateY(-20px) rotate(180deg); opacity: 1; }
+    100% { transform: translateY(-40px) rotate(360deg); opacity: 0; }
+}
+
+/* 移动端优化 */
+@media (max-width: 768px) {
+    .start-experience-overlay .content {
+        padding: 20px;
+        max-width: 90%;
+    }
+    
+    .start-experience-overlay .title {
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+    
+    .start-experience-overlay .subtitle {
+        font-size: 1rem;
+        margin-bottom: 20px;
+    }
+    
+    .start-experience-overlay .start-button {
+        width: 80px;
+        height: 80px;
+        font-size: 2rem;
+        margin-bottom: 15px;
+    }
+    
+    .start-experience-overlay .hint {
+        font-size: 0.9rem;
+    }
+    
+    /* 移动端音乐提示优化 */
+    .music-prompt {
+        width: 60px;
+        height: 60px;
+        bottom: 80px;
+        right: 20px;
+    }
+    
+    .music-prompt-text {
+        font-size: 12px;
+        bottom: 70px;
+        right: 15px;
+        padding: 6px 10px;
+    }
+    
+    /* 控制面板移动端优化 */
+    .control-panel {
+        bottom: 10px;
+        right: 10px;
+        gap: 8px;
+    }
+    
+    .control-panel button {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+}
+
+/* 超小屏幕优化 */
+@media (max-width: 480px) {
+    .start-experience-overlay .title {
+        font-size: 1.8rem;
+    }
+    
+    .start-experience-overlay .subtitle {
+        font-size: 0.9rem;
+    }
+    
+    .start-experience-overlay .start-button {
+        width: 70px;
+        height: 70px;
+        font-size: 1.8rem;
+    }
+    
+    .start-experience-overlay .hint {
+        font-size: 0.8rem;
+    }
+}
+
+/* 触摸设备优化 */
+@media (hover: none) and (pointer: coarse) {
+    .start-experience-overlay .start-button:hover {
+        transform: scale(1.05);
+    }
+    
+    .control-panel button:hover {
+        transform: scale(1.1);
+    }
+    
+    /* 增加触摸目标大小 */
+    .music-prompt {
+        min-width: 60px;
+        min-height: 60px;
+    }
+}
+
+/* 移动设备性能优化 */
+.mobile-device * {
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+.mobile-device .start-experience-overlay {
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
+}
+
+.mobile-device canvas {
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+}
+
+/* 防止移动端选择和缩放 */
+body {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* 移动端全屏优化 */
+@media screen and (orientation: portrait) {
+    .start-experience-overlay .content {
+        padding-top: 10vh;
+    }
+}
+
+/* 居中对齐优化 */
+@media screen and (max-width: 768px) {
+    .start-experience-content {
+        padding: 15px;
+        max-width: 90vw;
+    }
+    
+    .start-btn {
+        min-width: 180px;
+        min-height: 55px;
+        font-size: 1.2rem;
+        padding: 12px 35px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .start-experience-content {
+        padding: 10px;
+        max-width: 95vw;
+    }
+    
+    .start-btn {
+        min-width: 160px;
+        min-height: 50px;
+        font-size: 1.1rem;
+        padding: 10px 30px;
+    }
+}
+
+@media screen and (orientation: landscape) {
+    .start-experience-overlay .content {
+        padding-top: 5vh;
+    }
+    
+    .start-experience-overlay .title {
+        font-size: 1.5rem;
+    }
+    
+    .start-experience-overlay .subtitle {
+        font-size: 0.9rem;
+    }
+}

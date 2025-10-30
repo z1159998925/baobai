@@ -1,0 +1,24 @@
+# 自定义域名配置文件
+# 
+# 使用说明：
+# 1. 如果您有自定义域名，请将下面的示例域名替换为您的实际域名
+# 2. 删除前面的 # 注释符号
+# 3. 确保域名的 DNS 记录指向 GitHub Pages
+#
+# 示例：
+# romantic-confession.yourdomain.com
+#
+# 注意：
+# - 不要包含 http:// 或 https://
+# - 不要包含路径，只需要域名
+# - 确保域名已正确配置 DNS 记录
+#
+# DNS 配置示例（以 GitHub Pages 为例）：
+# 类型    名称                        值
+# A       romantic-confession         185.199.108.153
+# A       romantic-confession         185.199.109.153  
+# A       romantic-confession         185.199.110.153
+# A       romantic-confession         185.199.111.153
+# CNAME   www.romantic-confession     your-username.github.io
+#
+# 如果不使用自定义域名，可以删除此文件
